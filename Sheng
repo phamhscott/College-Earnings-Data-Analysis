@@ -1,0 +1,66 @@
+Research Question
+
+How are institutional selectivity (measured by admission rate) and the breadth of academic programs (measured by the number of distinct undergraduate majors offered) associated with median earnings five years after graduation, and do these relationships differ by field of study?
+
+This question aims to explore whether students benefit economically from attending more selective institutions or institutions offering broader academic opportunities, and whether this relationship varies across different academic disciplines.
+
+By connecting institution-level indicators (admission rate, program count) with graduate earnings data, we can identify systematic patterns linking college characteristics to post-graduation economic outcomes.
+
+Background and Prior Work
+
+College selectivity and program breadth have long been discussed as predictors of student success and post-graduation earnings.
+Research from the U.S. Department of Education and studies published in The Quarterly Journal of Economics and Brookings Papers on Economic Activity suggest that graduates from highly selective institutions tend to earn higher wages on average. However, some economists (e.g., Dale & Krueger, 2011) argue that much of this difference may be explained by student ability and motivation, not institutional quality alone.
+
+Program breadth — the diversity and number of majors offered — has also been linked to labor-market flexibility and cross-disciplinary skill formation, especially in institutions emphasizing STEM or business programs. Yet broad offerings can also indicate less specialization, potentially diluting the signaling value of degrees.
+
+Our project builds on this literature by examining selectivity and breadth jointly, using recent College Scorecard data that allow us to merge institutional and field-of-study outcomes.
+We aim to clarify how these factors interact across different major categories (STEM, Business, Humanities, etc.).
+
+Hypothesis
+
+H₁ (Selectivity effect): Institutions with lower admission rates (i.e., more selective) will have higher median graduate earnings five years after graduation.
+
+H₂ (Breadth effect): Institutions offering a greater number of distinct programs will be associated with slightly higher earnings, reflecting access to diverse academic and networking opportunities.
+
+H₃ (Interaction by field): The selectivity–earnings relationship will be strongest for STEM and business majors, and weaker for arts or humanities.
+
+Data
+
+Primary Sources
+
+College Scorecard “Field of Study” dataset (U.S. Department of Education, 2022) — includes major-level median earnings and employment outcomes one, four, and five years after graduation.
+
+College Scorecard “Institution” dataset (U.S. Department of Education, 2022) — includes institution-level selectivity measures (admission rate), program counts, and public/private status.
+
+Merging and Structure
+
+The two datasets are linked by a shared institution_id, yielding a combined file at the program × institution level.
+After cleaning and filtering implausible values (e.g., negative or missing earnings, admission rate ≤ 0), we aggregate to the institution × major category level using:
+
+Median for earnings variables,
+
+Sum for employment counts, and
+
+First/consistent value for categorical fields (e.g., public/private, STEM status).
+
+This approach balances completeness and comparability while minimizing the influence of institutions with many sub-majors in one field.
+
+The resulting dataset directly supports regression and correlation analyses of how selectivity and breadth predict economic outcomes across academic categories.
+
+Ethics
+
+A. Data ownership and privacy
+All data are publicly available from the U.S. Department of Education’s College Scorecard API. No personally identifiable information (PII) is included.
+
+B. Data representation
+We use aggregated, not individual-level data, so no sensitive personal records are analyzed or inferred.
+
+C. Bias and fairness
+We acknowledge that institutional and field-level earnings reflect broader structural inequalities — such as geographic labor markets, gender representation in fields, and historic underfunding of certain colleges — which our model cannot fully control for.
+We therefore interpret associations as descriptive, not causal.
+
+D. Transparency
+Our code, data sources, and transformations are documented within this notebook. Reproducible CSV outputs are exported at each stage.
+
+E. Ethical conclusion
+This project adheres to the UCSD Data Ethics guidelines: transparency, reproducibility, and no harm to individuals or institutions represented in the dataset.
