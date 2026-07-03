@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Selectivity, Breadth &amp; Earnings — Interactive Visualizations</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#12151c; --muted:#5a6474;
+    --line:#e6e9ef; --accent:#2E86AB; --accent2:#06A77D; --chip:#eef2f7;
+    --shadow:0 1px 2px rgba(16,20,30,.04),0 8px 24px rgba(16,20,30,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1017; --card:#161b24; --ink:#eef1f6; --muted:#9aa4b2;
+      --line:#232a36; --accent:#4aa8d8; --accent2:#2fbf95; --chip:#1d2430;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+  h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+  .lede{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:70ch;margin:0}
+  .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--chip);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:5px 13px;font-size:13px}
+  .links{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;
+    border:1px solid var(--line);color:var(--ink);background:var(--card)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  section{padding:44px 0}
+  h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin:0 0 22px}
+  .findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .finding{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;box-shadow:var(--shadow)}
+  .finding .n{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+  .finding .n span{color:var(--accent)}
+  .finding p{margin:0;font-size:14px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;
+    transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(16,20,30,.1),0 16px 40px rgba(16,20,30,.12)}
+  .thumb{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);position:relative}
+  .thumb svg{width:64px;height:64px;opacity:.95}
+  .card-body{padding:18px 20px 22px}
+  .tag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+  .card h3{margin:8px 0 6px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13.5px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  .note{background:var(--chip);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;font-size:13.5px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">COGS 108 · Data Science Project</p>
+    <h1>Does where you go to college pay off?</h1>
+    <p class="lede">An analysis of 2,594 institution–major combinations from the U.S. Department of Education's
+      College Scorecard, measuring how institutional selectivity and program breadth relate to
+      post-graduation earnings across fields of study.</p>
+    <div class="meta">
+      <span class="chip">Python · pandas · Plotly</span>
+      <span class="chip">Pearson &amp; Welch's t-tests</span>
+      <span class="chip">Linear regression</span>
+      <span class="chip">2,594 observations</span>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/phamhscott/College-Earnings-Data-Analysis">View on GitHub</a>
+      <a class="btn" href="https://github.com/phamhscott/College-Earnings-Data-Analysis/blob/master/03-FinalProject.ipynb">Full report notebook</a>
+      <a class="btn" href="https://youtu.be/4DCYzYQBLUI">Video walkthrough</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Headline findings</h2>
+    <div class="findings">
+      <div class="finding">
+        <p class="n"><span>+</span>STEM premium</p>
+        <p>STEM majors out-earn Non-STEM at every interval (p &lt; 10⁻¹⁵), and the gap widens over five years.</p>
+      </div>
+      <div class="finding">
+        <p class="n">Selectivity <span>compounds</span></p>
+        <p>Admission rate barely correlates with earnings at year 1 (r = −0.002) but grows to r = −0.21 by year 5.</p>
+      </div>
+      <div class="finding">
+        <p class="n">Breadth <span>helps</span></p>
+        <p>More programs offered correlates positively with earnings — strongest in Business, Sciences &amp; Humanities.</p>
+      </div>
+      <div class="finding">
+        <p class="n">Field <span>conditions</span> it</p>
+        <p>Health &amp; Education outcomes are nearly flat across institutions — certification standardizes pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Interactive visualizations</h2>
+    <div class="grid">
+
+      <a class="card" href="Selectivity_5YEarnings_Scatter.html">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="6" cy="16" r="1.6"/><circle cx="11" cy="10" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="19" cy="6" r="1.6"/><path d="M3 20 L21 5" stroke-dasharray="3 3"/></svg></div>
+        <div class="card-body">
+          <span class="tag">Scatter · OLS trendline</span>
+          <h3>Institutional Selectivity vs 5-Year Earnings</h3>
+          <p>Bubble scatter of admission rate against earnings, sized by program breadth and colored by major.</p>
+        </div>
+      </a>
+
+      <a class="card" href="STEM_Earnings_Comparison.html">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="9" width="5" height="10" rx="1"/><rect x="15" y="5" width="5" height="14" rx="1"/><path d="M6.5 6v3M17.5 2v3"/></svg></div>
+        <div class="card-body">
+          <span class="tag">Box plots · 3 time periods</span>
+          <h3>STEM vs Non-STEM Earnings</h3>
+          <p>Distribution comparison at 1, 4 and 5 years, showing the widening earnings gap over time.</p>
+        </div>
+      </a>
+
+      <a class="card" href="Major_Earning_Dist_Box.html">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="8" width="4" height="8" rx="1"/><rect x="10" y="5" width="4" height="11" rx="1"/><rect x="17" y="10" width="4" height="6" rx="1"/></svg></div>
+        <div class="card-body">
+          <span class="tag">Box plots · by category</span>
+          <h3>Earnings Distribution by Major Category</h3>
+          <p>Side-by-side earnings spread for every major category across the three post-graduation intervals.</p>
+        </div>
+      </a>
+
+      <a class="card" href="Corr_Adm_Earn.html">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="12" width="3" height="7"/><rect x="8" y="8" width="3" height="11"/><rect x="13" y="14" width="3" height="5"/><rect x="18" y="6" width="3" height="13"/></svg></div>
+        <div class="card-body">
+          <span class="tag">Grouped bars · correlation</span>
+          <h3>Selectivity ↔ Earnings by Major (over time)</h3>
+          <p>Pearson correlation of admission rate with earnings, broken out by major and by 1/4/5-year horizon.</p>
+        </div>
+      </a>
+
+      <a class="card" href="Corr_Breadth_Earn.html">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="9" width="3" height="10"/><rect x="8" y="6" width="3" height="13"/><rect x="13" y="11" width="3" height="8"/><rect x="18" y="4" width="3" height="15"/></svg></div>
+        <div class="card-body">
+          <span class="tag">Grouped bars · correlation</span>
+          <h3>Program Breadth ↔ Earnings by Major</h3>
+          <p>Correlation between the number of programs an institution offers and its graduates' earnings.</p>
+        </div>
+      </a>
+
+      <a class="card" href="3D_Analysis.html">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3 L20 7 L20 16 L12 20 L4 16 L4 7 Z"/><path d="M12 3 L12 20 M4 7 L20 16 M20 7 L4 16"/></svg></div>
+        <div class="card-body">
+          <span class="tag">3D · toggleable regression</span>
+          <h3>Selectivity × Breadth × Earnings (3D)</h3>
+          <p>Rotatable 3D scatter with overall, STEM and Non-STEM regression planes you can toggle on and off.</p>
+        </div>
+      </a>
+
+    </div>
+    <p class="note">💡 These are full interactive Plotly figures — click legend items to isolate a category,
+      hover any point for institution-level detail, and pan/zoom to explore clusters.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Data: <a href="https://collegescorecard.ed.gov/data/">U.S. Department of Education College Scorecard</a>
+    (2014–16 cohorts, earnings measured 2019–21). Cross-sectional, correlational analysis — see the
+    <a href="https://github.com/phamhscott/College-Earnings-Data-Analysis/blob/master/03-FinalProject.ipynb">notebook</a>
+    for full methodology and limitations. Team project · UC San Diego COGS 108.
+  </div>
+</footer>
+</body>
+</html>
